@@ -21,6 +21,17 @@ uv run pr-triage backtest owner/repo --limit 200
 
 Authentication uses `GITHUB_TOKEN`, `GH_TOKEN`, or `gh auth token`.
 
+## Results so far
+
+Backtests on recent closed pull requests from outside contributors (team members and regular contributors left out):
+
+| Repository | PRs | "review" merged | "skip" merged | Reviews saved by skipping | Merged PRs it would skip |
+|---|---|---|---|---|---|
+| streamlit/streamlit | 14 | 8 of 8 | 0 of 5 | 36% | 0 |
+| langchain-ai/langchain | 149 | 14 of 14 | 2 of 34 | 23% | 2 |
+
+The "review" verdict has been right every time so far. The "maybe" group is still too large on busy projects; tuning it is the next step.
+
 ## Status
 
 Early prototype, rule-based. Planned next: a GitHub App that labels new pull requests and keeps a "worth reviewing" queue, and a learned model trained on merged versus closed pull requests across many projects.
