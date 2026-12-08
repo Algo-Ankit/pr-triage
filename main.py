@@ -1,19 +1,20 @@
-"""Entry point for Vercel, which looks for a FastAPI ``app`` in main.py."""
+"""Entry point for Vercel, which looks for a top-level FastAPI ``app`` in main.py."""
 
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent / "src"))
+from fastapi import FastAPI
 
-from fastapi import FastAPI  # noqa: E402
+sys.path.insert(0, str(Path(__file__).parent / "src"))
 
 from pr_triage.app import AppError, create_app  # noqa: E402
 
+app = FastAPI(title="pr-triage", docs_url=None, redoc_url=None)
+
 try:
-    app = create_app()
+    app.mount("/", create_app())
 except AppError as error:
     # Deployed before the settings were added: say what is missing instead of crashing.
-    app = FastAPI(title="pr-triage (not configured)")
     problem = str(error)
 
     @app.get("/")
