@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import logging
+import os
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
@@ -72,6 +74,24 @@ def run_backtest(client: GitHubClient, repo_slug: str, limit: int, workers: int)
     return 0
 
 
+def run_serve(host: str, port: int) -> int:
+    try:
+        import uvicorn
+
+        from pr_triage.app import AppError, create_app
+    except ImportError:
+        print("error: install the app extras: pip install 'pr-triage[app]'", file=sys.stderr)
+        return 2
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    try:
+        app = create_app()
+    except AppError as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 2
+    uvicorn.run(app, host=host, port=port)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="pr-triage",
@@ -85,7 +105,13 @@ def main(argv: list[str] | None = None) -> int:
     back.add_argument("repo", help="owner/repo")
     back.add_argument("--limit", type=int, default=100, help="How many closed PRs (default 100)")
     back.add_argument("--workers", type=int, default=6, help="Parallel requests (default 6)")
+    serve = sub.add_parser("serve", help="Run the GitHub App webhook server")
+    serve.add_argument("--host", default="0.0.0.0")
+    serve.add_argument("--port", type=int, default=int(os.environ.get("PORT", "8000")))
     args = parser.parse_args(argv)
+
+    if args.command == "serve":
+        return run_serve(args.host, args.port)
 
     try:
         client = GitHubClient()

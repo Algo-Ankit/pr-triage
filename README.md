@@ -21,6 +21,51 @@ uv run pr-triage backtest owner/repo --limit 200
 
 Authentication uses `GITHUB_TOKEN`, `GH_TOKEN`, or `gh auth token`.
 
+## Run it as a GitHub App
+
+The app sorts every new pull request from outside contributors automatically:
+
+- It adds one label: `triage: review`, `triage: maybe` or `triage: skip`. Filter by `triage: review` and you have the queue of pull requests worth your time.
+- It posts one comment with the reasons, and edits that same comment when the pull request changes.
+- It leaves pull requests from the team and from regular contributors alone.
+- A maintainer can comment `/pr-triage` on any pull request to rescore it.
+
+### 1. Register the app
+
+On GitHub: **Settings → Developer settings → GitHub Apps → New GitHub App**.
+
+| Setting | Value |
+|---|---|
+| Webhook URL | `https://<your-server>/webhook` |
+| Webhook secret | any long random string |
+| Repository permissions | Pull requests: Read and write · Issues: Read and write · Contents: Read · Checks: Read · Commit statuses: Read · Metadata: Read |
+| Subscribe to events | Pull request · Issue comment |
+
+Then generate a private key (a `.pem` file) and note the App ID.
+
+### 2. Run the server
+
+```bash
+pip install "pr-triage[app]"
+export GITHUB_APP_ID=123456
+export GITHUB_APP_PRIVATE_KEY_PATH=./pr-triage.private-key.pem   # or GITHUB_APP_PRIVATE_KEY with the PEM text
+export GITHUB_WEBHOOK_SECRET=...
+pr-triage serve --port 8000
+```
+
+Or with Docker:
+
+```bash
+docker build -t pr-triage .
+docker run -p 8000:8000 -e GITHUB_APP_ID -e GITHUB_APP_PRIVATE_KEY -e GITHUB_WEBHOOK_SECRET pr-triage
+```
+
+Set `PR_TRIAGE_COMMENTS=off` to only add labels, without comments.
+
+### 3. Install it
+
+Install the app on the repositories you maintain. New and updated pull requests get sorted from then on.
+
 ## Results so far
 
 Backtests on recent closed pull requests from outside contributors (team members and regular contributors left out):
@@ -34,7 +79,7 @@ The "review" verdict has been right every time so far. The "maybe" group is stil
 
 ## Status
 
-Early prototype, rule-based. Planned next: a GitHub App that labels new pull requests and keeps a "worth reviewing" queue, and a learned model trained on merged versus closed pull requests across many projects.
+Early prototype, rule-based, with a CLI and a GitHub App. Planned next: tune the "maybe" group on busy projects, and a learned model trained on merged versus closed pull requests across many projects.
 
 ## License
 
