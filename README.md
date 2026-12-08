@@ -1,4 +1,4 @@
-<img src="logo.png" alt="pr-triage logo" width="96" align="right" />
+<img src="logo.png" alt="PRTriage logo" width="96" align="right" />
 
 # pr-triage
 
@@ -6,7 +6,24 @@ Maintainers now get more pull requests than they can review, many of them writte
 
 It only uses what is known when a pull request is opened, such as whether it fixes a tracked issue, whether someone else is already working on it, whether it adds tests, whether checks pass, how big it is, and whether the project accepts outside pull requests at all. Being a first-time contributor is never a penalty on its own.
 
-## Try it
+## Install the app (free, one click)
+
+<a href="https://github.com/apps/prtriage/installations/new"><img src="https://img.shields.io/badge/Install%20PRTriage-on%20GitHub-1F883D?style=for-the-badge&logo=github" alt="Install PRTriage on GitHub" /></a>
+
+Pick the repositories you want sorted. From then on, every new pull request from an outside contributor gets one label (`triage: review`, `triage: maybe` or `triage: skip`) and one comment with the reasons. Filter by `triage: review` to see your queue.
+
+### What it can and can't do
+
+| | |
+|---|---|
+| **Can** | Read pull request details, linked issues, check results and your `CONTRIBUTING.md`. Add a label and a comment on pull requests. |
+| **Can't** | Change code, push, merge, close, approve or touch your settings. It has no access to secrets. |
+| **Stores** | Nothing. Each pull request is scored and forgotten; there is no database. |
+| **Leaves alone** | Pull requests from owners, members, collaborators and regular contributors. |
+
+You can remove the app at any time from your GitHub settings (Settings → Applications). All the code is in this repository, so you can also run your own copy (see below), for example with labels only and no comments.
+
+## Try it from the command line
 
 ```bash
 uv run pr-triage check owner/repo#123
@@ -23,7 +40,7 @@ uv run pr-triage backtest owner/repo --limit 200
 
 Authentication uses `GITHUB_TOKEN`, `GH_TOKEN`, or `gh auth token`.
 
-## Run it as a GitHub App
+## Run your own copy of the app
 
 The app sorts every new pull request from outside contributors automatically:
 
