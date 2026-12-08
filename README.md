@@ -17,7 +17,8 @@ Pick the repositories you want sorted. From then on, every new pull request from
 | | |
 |---|---|
 | **Can** | Read pull request details, linked issues, check results and your `CONTRIBUTING.md`. Add a label and a comment on pull requests. |
-| **Can't** | Change code, push, merge, close, approve or touch your settings. It has no access to secrets. |
+| **Can't** | Change code, push or merge (it has no write access to code), touch your settings, or see secrets. |
+| **Never does** | Close, approve or edit pull requests. The code only ever adds a label and writes one comment. |
 | **Stores** | Nothing. Each pull request is scored and forgotten; there is no database. |
 | **Leaves alone** | Pull requests from owners, members, collaborators and regular contributors. |
 
