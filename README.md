@@ -1,6 +1,8 @@
 <img src="logo.png" alt="PRTriage logo" width="96" align="right" />
 
-# pr-triage
+# PRTriage
+
+[![tests](https://github.com/Algo-Ankit/pr-triage/actions/workflows/tests.yml/badge.svg)](https://github.com/Algo-Ankit/pr-triage/actions/workflows/tests.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Maintainers now get more pull requests than they can review, many of them written by AI agents. `pr-triage` looks at each incoming pull request and says whether it is worth a maintainer's time: **review**, **maybe** or **skip**. Every verdict comes with reasons in plain words.
 
@@ -22,7 +24,7 @@ Pick the repositories you want sorted. From then on, every new pull request from
 | **Stores** | Nothing. Each pull request is scored and forgotten; there is no database. |
 | **Leaves alone** | Pull requests from owners, members, collaborators and regular contributors. |
 
-You can remove the app at any time from your GitHub settings (Settings → Applications). All the code is in this repository, so you can also run your own copy (see below), for example with labels only and no comments.
+Read the full [privacy policy](PRIVACY.md). Need help? See [SUPPORT.md](SUPPORT.md). You can remove the app at any time from your GitHub settings (Settings → Applications). All the code is in this repository, so you can also run your own copy (see below), for example with labels only and no comments.
 
 ## Try it from the command line
 
