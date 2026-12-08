@@ -1,3 +1,5 @@
+<img src="logo.png" alt="pr-triage logo" width="96" align="right" />
+
 # pr-triage
 
 Maintainers now get more pull requests than they can review, many of them written by AI agents. `pr-triage` looks at each incoming pull request and says whether it is worth a maintainer's time: **review**, **maybe** or **skip**. Every verdict comes with reasons in plain words.
