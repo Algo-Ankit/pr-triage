@@ -229,3 +229,19 @@ def test_installation_token_is_fetched_with_app_jwt_and_cached() -> None:
     assert auth.installation_token(42) == "inst-token"
     assert auth.installation_token(42) == "inst-token"
     assert seen == ["123"]
+
+
+def test_inline_mode_finishes_before_answering() -> None:
+    """On Vercel the work must be done before the response goes back."""
+    jobs: list[Job] = []
+    settings = Settings(app_id="1", private_key="unused", webhook_secret=SECRET)
+    client = TestClient(create_app(settings, process=jobs.append, inline=True))
+    body = json.dumps(pr_event()).encode()
+    response = client.post(
+        "/webhook",
+        content=body,
+        headers={"X-GitHub-Event": "pull_request", "X-Hub-Signature-256": sign(body)},
+    )
+    assert response.status_code == 200
+    assert response.json() == {"status": "done"}
+    assert len(jobs) == 1

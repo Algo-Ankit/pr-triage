@@ -45,6 +45,10 @@ Then generate a private key (a `.pem` file) and note the App ID.
 
 ### 2. Run the server
 
+Easiest: import this repository into [Vercel](https://vercel.com/new) (free). It finds `main.py` on its own. Add `GITHUB_APP_ID`, `GITHUB_APP_PRIVATE_KEY` (the whole PEM text) and `GITHUB_WEBHOOK_SECRET` as environment variables, then redeploy. Opening the deployment URL shows `{"status": "ok"}` once everything is set.
+
+Or run it yourself:
+
 ```bash
 pip install "pr-triage[app]"
 export GITHUB_APP_ID=123456

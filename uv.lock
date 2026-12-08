@@ -343,13 +343,13 @@ name = "pr-triage"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "fastapi" },
     { name = "httpx" },
+    { name = "pyjwt", extra = ["crypto"] },
 ]
 
 [package.optional-dependencies]
 app = [
-    { name = "fastapi" },
-    { name = "pyjwt", extra = ["crypto"] },
     { name = "uvicorn" },
 ]
 
@@ -362,9 +362,9 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "fastapi", marker = "extra == 'app'", specifier = ">=0.110" },
+    { name = "fastapi", specifier = ">=0.110" },
     { name = "httpx", specifier = ">=0.27.0" },
-    { name = "pyjwt", extras = ["crypto"], marker = "extra == 'app'", specifier = ">=2.8" },
+    { name = "pyjwt", extras = ["crypto"], specifier = ">=2.8" },
     { name = "uvicorn", marker = "extra == 'app'", specifier = ">=0.29" },
 ]
 provides-extras = ["app"]

@@ -30,6 +30,7 @@ from pr_triage.github import GitHubClient, PullRequestRef
 
 try:  # The webhook server is optional; the CLI works without it.
     from fastapi import BackgroundTasks, FastAPI, Header, HTTPException, Request
+    from fastapi.concurrency import run_in_threadpool
     from fastapi.responses import JSONResponse
 except ImportError:  # pragma: no cover
     FastAPI = None  # type: ignore[assignment,misc]
@@ -301,12 +302,20 @@ def make_processor(settings: Settings, auth: AppAuth | None = None) -> Processor
     return process
 
 
-def create_app(settings: Settings | None = None, process: Processor | None = None):
+def runs_inline() -> bool:
+    """Serverless hosts (Vercel) stop work once the response is sent, so finish first."""
+    return bool(os.environ.get("VERCEL") or os.environ.get("PR_TRIAGE_INLINE"))
+
+
+def create_app(
+    settings: Settings | None = None, process: Processor | None = None, inline: bool | None = None
+):
     """Build the FastAPI app that receives GitHub webhooks."""
     if FastAPI is None:
         raise AppError("Install the app extras: pip install 'pr-triage[app]'")
     settings = settings or Settings.from_env()
     process = process or make_processor(settings)
+    inline = runs_inline() if inline is None else inline
     app = FastAPI(title="pr-triage", docs_url=None, redoc_url=None)
 
     @app.get("/")
@@ -326,7 +335,10 @@ def create_app(settings: Settings | None = None, process: Processor | None = Non
         job = job_from_event(x_github_event, json.loads(body))
         if job is None:
             return JSONResponse({"status": "ignored"})
-        # Answer GitHub at once; scoring takes a few API calls.
+        if inline:
+            await run_in_threadpool(process, job)
+            return JSONResponse({"status": "done"})
+        # On a long-running server, answer GitHub at once and score afterwards.
         background.add_task(process, job)
         return JSONResponse({"status": "queued"}, status_code=202)
 
