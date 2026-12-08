@@ -12,6 +12,8 @@ It only uses what is known when a pull request is opened, such as whether it fix
 
 <a href="https://github.com/apps/prtriage/installations/new"><img src="https://img.shields.io/badge/Install%20PRTriage-on%20GitHub-1F883D?style=for-the-badge&logo=github" alt="Install PRTriage on GitHub" /></a>
 
+<img src="docs/marketplace/shot-1-review.png" alt="Example PRTriage comment marking a pull request worth reviewing" width="49%" /> <img src="docs/marketplace/shot-2-skip.png" alt="Example PRTriage comment explaining why a pull request likely needs work" width="49%" />
+
 Pick the repositories you want sorted. From then on, every new pull request from an outside contributor gets one label (`triage: review`, `triage: maybe` or `triage: skip`) and one comment with the reasons. Filter by `triage: review` to see your queue.
 
 ### What it can and can't do

@@ -196,7 +196,7 @@ class RestClient:
 def render_comment(result: Triage) -> str:
     lines = [
         COMMENT_MARKER,
-        f"### pr-triage: {TITLES[result.verdict]} (score {result.score}/100)",
+        f"### PRTriage: {TITLES[result.verdict]} (score {result.score}/100)",
         "",
     ]
     if result.concerns:
