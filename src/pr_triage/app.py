@@ -207,6 +207,10 @@ def render_comment(result: Triage) -> str:
         lines.append("**In its favour**")
         lines += [f"- {r.text}" for r in result.strengths]
         lines.append("")
+    notes = [r for r in result.reasons if r.points == 0]
+    if notes:
+        lines += [f"- {r.text}" for r in notes]
+        lines.append("")
     lines.append(
         "<sub>An automatic first sort to help maintainers plan reviews, based only on facts "
         "known when the pull request was opened. It is not a review. Contributors can raise "

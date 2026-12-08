@@ -245,3 +245,9 @@ def test_inline_mode_finishes_before_answering() -> None:
     assert response.status_code == 200
     assert response.json() == {"status": "done"}
     assert len(jobs) == 1
+
+
+def test_comment_explains_team_pull_requests() -> None:
+    """A maintainer-requested score on a team PR still says why."""
+    text = render_comment(a_triage(author_association="OWNER"))
+    assert "Opened by a project owner" in text
