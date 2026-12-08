@@ -326,6 +326,12 @@ def create_app(
     def health() -> dict[str, str]:
         return {"status": "ok"}
 
+    @app.post("/marketplace")
+    async def marketplace() -> dict[str, str]:
+        # GitHub Marketplace plan events. PRTriage is free, so there is nothing to
+        # change; acknowledge and do nothing (no data is read or stored).
+        return {"status": "received"}
+
     @app.post("/webhook")
     async def webhook(
         request: Request,

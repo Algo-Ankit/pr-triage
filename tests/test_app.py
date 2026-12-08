@@ -251,3 +251,12 @@ def test_comment_explains_team_pull_requests() -> None:
     """A maintainer-requested score on a team PR still says why."""
     text = render_comment(a_triage(author_association="OWNER"))
     assert "Opened by a project owner" in text
+
+
+def test_marketplace_events_are_acknowledged_and_ignored() -> None:
+    jobs: list[Job] = []
+    settings = Settings(app_id="1", private_key="unused", webhook_secret=SECRET)
+    client = TestClient(create_app(settings, process=jobs.append))
+    response = client.post("/marketplace", json={"action": "purchased"})
+    assert response.status_code == 200
+    assert not jobs
