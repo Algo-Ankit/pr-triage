@@ -12,7 +12,9 @@ APPROVED_ISSUE_LABEL_RE = re.compile(
     r"confirmed|accepted|approved|help[ -]?wanted|good[ -]first[ -]issue|ready|triaged",
     re.IGNORECASE,
 )
-TEST_PATH_RE = re.compile(r"(^|/)(tests?|__tests__|spec)(/|$)|(_test|\.test|\.spec|test_)[^/]*$")
+TEST_PATH_RE = re.compile(
+    r"(^|/)(tests?|__tests__|spec)(/|$)|(^|/)test_[^/]*$|(_test|\.test|\.spec)[^/]*$"
+)
 NON_CODE_PATH_RE = re.compile(
     r"\.(md|rst|txt|ya?ml|json|toml|ini|cfg|lock|svg|png|jpe?g|gif)$|(^|/)docs?/", re.IGNORECASE
 )

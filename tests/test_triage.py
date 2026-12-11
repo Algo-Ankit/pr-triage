@@ -7,7 +7,7 @@ import pytest
 
 from pr_triage.backtest import BacktestReport, Outcome, summarize
 from pr_triage.github import PullRequestRef, build_facts, says_closed_to_outside_prs
-from pr_triage.scoring import LinkedIssue, PullRequestFacts, Verdict, triage
+from pr_triage.scoring import TEST_PATH_RE, LinkedIssue, PullRequestFacts, Verdict, triage
 
 OPENED = datetime(2026, 11, 1, tzinfo=UTC)
 
@@ -180,3 +180,18 @@ def test_backtest_report_counts_buckets_and_misses() -> None:
     assert report.review_load_saved == 0.5
     assert [o.number for o in report.skipped_merged] == [3]
     assert "#3" in summarize(report, "acme/widgets")
+
+
+@pytest.mark.parametrize(
+    ("path", "is_test"),
+    [
+        ("tests/helpers.py", True),
+        ("src/test_scoring.py", True),
+        ("pkg/server_test.go", True),
+        ("web/app.test.ts", True),
+        ("src/latest_build.py", False),
+        ("src/contest_utils.py", False),
+    ],
+)
+def test_test_path_detection(path: str, is_test: bool) -> None:
+    assert bool(TEST_PATH_RE.search(path)) is is_test
