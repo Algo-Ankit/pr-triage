@@ -1,0 +1,6 @@
+# One check per line as "name: command". Cheap checks first.
+# agent-check.sh runs these in order and prints only failures.
+banned-patterns: python3 scripts/agent/agent_guard.py banned
+no-new-comments: bash scripts/agent/new-comments.sh --exclude 'scripts/agent/*' --exclude '.claude/*'
+lint: uv run ruff check --quiet .
+tests: uv run pytest -q -x --no-header -p no:cacheprovider

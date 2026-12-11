@@ -1,0 +1,17 @@
+name: agent-setup
+description: Toolchain and dependencies for the agent checks. Edit this one file for your stack; all agent workflows use it.
+runs:
+  using: composite
+  steps:
+    - uses: astral-sh/setup-uv@v6
+      with:
+        python-version: "3.12"
+    - run: uv sync
+      shell: bash
+    # Add your stack here, for example:
+    # - uses: actions/setup-node@v4
+    #   with:
+    #     node-version: 22
+    #     cache: npm
+    # - run: npm ci
+    #   shell: bash

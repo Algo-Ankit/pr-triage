@@ -41,6 +41,7 @@ packages = ["src/pr_triage"]
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+extend-exclude = ["scripts/agent"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]
